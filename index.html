@@ -48,7 +48,7 @@
             position: fixed;
             inset: 0;
             z-index: 1;
-            background: rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.4);
             pointer-events: none;
         }
 
@@ -62,32 +62,53 @@
             text-align: center;
         }
 
-        h1 {
+        #enter {
+            background: none;
+            border: none;
+            color: white;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            letter-spacing: 5px;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        #enter:hover {
+            opacity: 0.5;
+        }
+
+        #home {
+            display: none;
             font-size: clamp(2rem, 6vw, 4rem);
-            font-weight: 700;
         }
     </style>
 </head>
 
 <body>
 
-    <!-- YouTube Background -->
     <div class="background">
         <iframe
             src="https://www.youtube.com/embed/XB3oYFUFcDY?autoplay=1&mute=1&loop=1&playlist=XB3oYFUFcDY&controls=0&playsinline=1&rel=0"
-            title="iamYoshi Background Video"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            referrerpolicy="strict-origin-when-cross-origin">
+            title="Background Video"
+            allow="autoplay; encrypted-media; picture-in-picture">
         </iframe>
     </div>
 
-    <!-- Dark Overlay -->
     <div class="overlay"></div>
 
-    <!-- Website Content -->
     <main class="content">
-        <h1>iamYoshi</h1>
+        <button id="enter">TAP TO ENTER</button>
+        <h1 id="home">iamYoshi</h1>
     </main>
+
+    <script>
+        const enter = document.getElementById("enter");
+        const home = document.getElementById("home");
+
+        enter.addEventListener("click", () => {
+            enter.style.display = "none";
+            home.style.display = "block";
+        });
+    </script>
 
 </body>
 </html>
