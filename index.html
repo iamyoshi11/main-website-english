@@ -133,7 +133,7 @@
             font-size: clamp(2rem, 6vw, 4rem);
         }
 
-        /* Small Screens */
+        /* Mobile Screens */
         @media (max-width: 600px) {
             .navbar {
                 padding: 20px;
@@ -167,21 +167,28 @@
 
 <body>
 
-    <!-- Background Video -->
+    <!-- YouTube Background Video -->
     <div class="background">
         <iframe
-            src="https://www.youtube.com/embed/XB3oYFUFcDY?autoplay=1&mute=1&loop=1&playlist=XB3oYFUFcDY&controls=0&playsinline=1&rel=0"
-            title="Background Video"
-            allow="autoplay; encrypted-media; picture-in-picture">
+            id="bgVideo"
+            src="https://www.youtube.com/embed/XB3oYFUFcDY?autoplay=1&mute=1&loop=1&playlist=XB3oYFUFcDY&controls=0&playsinline=1&rel=0&cc_load_policy=0&enablejsapi=1"
+            title="iamYoshi Background Video"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin">
         </iframe>
     </div>
 
+    <!-- Dark Overlay -->
     <div class="overlay"></div>
 
     <!-- Navigation Bar -->
     <nav class="navbar">
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false">
             ☰
         </button>
 
@@ -196,34 +203,67 @@
 
     <!-- Main Content -->
     <main class="content">
+
         <button id="enter">TAP TO ENTER</button>
+
         <h1 id="home">iamYoshi</h1>
+
     </main>
 
+    <!-- JavaScript -->
     <script>
         const enter = document.getElementById("enter");
         const home = document.getElementById("home");
+        const video = document.getElementById("bgVideo");
 
+        // YouTube Player Communication
+        function sendVideoCommand(func) {
+            video.contentWindow.postMessage(
+                JSON.stringify({
+                    event: "command",
+                    func: func,
+                    args: []
+                }),
+                "https://www.youtube.com"
+            );
+        }
+
+        // Tap to Enter
         enter.addEventListener("click", () => {
+
             enter.style.display = "none";
             home.style.display = "block";
+
+            // Enable audio and play video
+            sendVideoCommand("unMute");
+            sendVideoCommand("playVideo");
+
         });
 
+        // Mobile Navigation
         const menuToggle = document.getElementById("menuToggle");
         const navLinks = document.getElementById("navLinks");
 
         menuToggle.addEventListener("click", () => {
+
             const isOpen = navLinks.classList.toggle("active");
+
             menuToggle.setAttribute("aria-expanded", isOpen);
             menuToggle.textContent = isOpen ? "✕" : "☰";
+
         });
 
+        // Close Mobile Menu After Clicking
         navLinks.querySelectorAll("a").forEach(link => {
+
             link.addEventListener("click", () => {
+
                 navLinks.classList.remove("active");
                 menuToggle.setAttribute("aria-expanded", "false");
                 menuToggle.textContent = "☰";
+
             });
+
         });
     </script>
 
