@@ -23,6 +23,7 @@
             overflow: hidden;
         }
 
+        /* Background Video */
         .background {
             position: fixed;
             inset: 0;
@@ -44,6 +45,7 @@
             pointer-events: none;
         }
 
+        /* Dark Overlay */
         .overlay {
             position: fixed;
             inset: 0;
@@ -52,6 +54,56 @@
             pointer-events: none;
         }
 
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            z-index: 5;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 25px 5%;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: #aaa;
+        }
+
+        /* Mobile Navigation */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        /* Main Content */
         .content {
             position: relative;
             z-index: 2;
@@ -80,11 +132,42 @@
             display: none;
             font-size: clamp(2rem, 6vw, 4rem);
         }
+
+        /* Small Screens */
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 20px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                right: 15px;
+                width: 190px;
+                padding: 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 25px;
+                background: rgba(0, 0, 0, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                border-radius: 5px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+        }
     </style>
 </head>
 
 <body>
 
+    <!-- Background Video -->
     <div class="background">
         <iframe
             src="https://www.youtube.com/embed/XB3oYFUFcDY?autoplay=1&mute=1&loop=1&playlist=XB3oYFUFcDY&controls=0&playsinline=1&rel=0"
@@ -95,6 +178,23 @@
 
     <div class="overlay"></div>
 
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#blogs">Blogs</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#updates">Updates</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- Main Content -->
     <main class="content">
         <button id="enter">TAP TO ENTER</button>
         <h1 id="home">iamYoshi</h1>
@@ -107,6 +207,23 @@
         enter.addEventListener("click", () => {
             enter.style.display = "none";
             home.style.display = "block";
+        });
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("active");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+            });
         });
     </script>
 
