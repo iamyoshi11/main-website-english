@@ -171,7 +171,7 @@
     <div class="background">
         <iframe
             id="bgVideo"
-            src="https://www.youtube.com/embed/XB3oYFUFcDY?autoplay=1&mute=1&loop=1&playlist=XB3oYFUFcDY&controls=0&playsinline=1&rel=0&cc_load_policy=0&enablejsapi=1"
+            src="https://www.youtube.com/embed/XB3oYFUFcDY?autoplay=1&mute=1&loop=1&playlist=XB3oYFUFcDY&controls=0&playsinline=1&rel=0&cc_load_policy=0&cc=0&enablejsapi=1"
             title="iamYoshi Background Video"
             allow="autoplay; encrypted-media; picture-in-picture"
             referrerpolicy="strict-origin-when-cross-origin">
@@ -193,7 +193,7 @@
         </button>
 
         <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
+            <li><a href="/" id="homeLink">Home</a></li>
             <li><a href="#blogs">Blogs</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="#updates">Updates</a></li>
@@ -216,7 +216,7 @@
         const home = document.getElementById("home");
         const video = document.getElementById("bgVideo");
 
-        // YouTube Player Communication
+        // YouTube Player Commands
         function sendVideoCommand(func) {
             video.contentWindow.postMessage(
                 JSON.stringify({
@@ -230,14 +230,28 @@
 
         // Tap to Enter
         enter.addEventListener("click", () => {
-
             enter.style.display = "none";
             home.style.display = "block";
 
-            // Enable audio and play video
             sendVideoCommand("unMute");
             sendVideoCommand("playVideo");
+        });
 
+        // Home Navigation
+        document.getElementById("homeLink").addEventListener("click", (event) => {
+            event.preventDefault();
+
+            enter.style.display = "block";
+            home.style.display = "none";
+
+            sendVideoCommand("mute");
+            sendVideoCommand("playVideo");
+
+            navLinks.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
+
+            window.scrollTo(0, 0);
         });
 
         // Mobile Navigation
@@ -245,25 +259,21 @@
         const navLinks = document.getElementById("navLinks");
 
         menuToggle.addEventListener("click", () => {
-
             const isOpen = navLinks.classList.toggle("active");
 
             menuToggle.setAttribute("aria-expanded", isOpen);
             menuToggle.textContent = isOpen ? "✕" : "☰";
-
         });
 
         // Close Mobile Menu After Clicking
         navLinks.querySelectorAll("a").forEach(link => {
-
-            link.addEventListener("click", () => {
-
-                navLinks.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.textContent = "☰";
-
-            });
-
+            if (link.id !== "homeLink") {
+                link.addEventListener("click", () => {
+                    navLinks.classList.remove("active");
+                    menuToggle.setAttribute("aria-expanded", "false");
+                    menuToggle.textContent = "☰";
+                });
+            }
         });
     </script>
 
