@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iamYoshi Official Website | English - Socials</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 25px 7%;
+            background: rgba(20, 20, 20, 0.75);
+            backdrop-filter: blur(12px);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #999;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(42px, 8vw, 75px);
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #999;
+            margin-bottom: 40px;
+            font-size: 15px;
+        }
+
+        .socials {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .socials a {
+            display: block;
+            padding: 17px 20px;
+            border: 1px solid #333;
+            background: rgba(255, 255, 255, 0.04);
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            letter-spacing: 1px;
+            transition: 0.25s;
+        }
+
+        .socials a:hover {
+            background: white;
+            color: black;
+            border-color: white;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+                padding: 20px 10px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+        <a href="updates.html">Updates</a>
+        <a href="socials.html">Socials</a>
+    </nav>
+
+    <main>
+        <h1>Socials</h1>
+        <p class="subtitle">Follow me on my platforms.</p>
+
+        <div class="socials">
+            <a href="https://YouTube.com/@reaIiamYoshi" target="_blank" rel="noopener noreferrer">
+                YouTube
+            </a>
+
+            <a href="https://x.com/realiamYoshi" target="_blank" rel="noopener noreferrer">
+                Twitter / X
+            </a>
+
+            <a href="https://twitch.tv/realiamyoshi" target="_blank" rel="noopener noreferrer">
+                Twitch
+            </a>
+
+            <a href="https://kick.com/realiamYoshi" target="_blank" rel="noopener noreferrer">
+                Kick
+            </a>
+
+            <a href="https://Tiktok.com/@realiamyoshi" target="_blank" rel="noopener noreferrer">
+                TikTok
+            </a>
+
+            <a href="mailto:iamyoshiemail@gmail.com">
+                Email
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        © 2026 iamyoshi. All rights reserved.
+    </footer>
+
+</body>
+</html>
