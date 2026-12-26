@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,29 +15,27 @@
         }
 
         body {
+            font-family: Arial, Helvetica, sans-serif;
             background: #000;
-            color: #fff;
-            font-family: Arial, sans-serif;
+            color: white;
             min-height: 100vh;
             overflow: hidden;
         }
 
-        /* YouTube Background */
-
-        .background {
+        /* Background Video */
+        .video-background {
             position: fixed;
             inset: 0;
             z-index: -2;
             overflow: hidden;
-            background: #000;
         }
 
-        .background iframe {
+        .video-background iframe {
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 120vw;
-            height: 67.5vw;
+            width: 100vw;
+            height: 56.25vw;
             min-width: 177.78vh;
             min-height: 100vh;
             transform: translate(-50%, -50%);
@@ -44,7 +43,6 @@
         }
 
         /* Dark Overlay */
-
         .overlay {
             position: fixed;
             inset: 0;
@@ -53,93 +51,133 @@
         }
 
         /* Navigation */
-
         nav {
-            position: absolute;
+            position: fixed;
             top: 0;
-            right: 0;
+            left: 0;
             width: 100%;
-            padding: 25px 7%;
+            padding: 22px 7%;
             display: flex;
-            justify-content: flex-end;
             align-items: center;
-            gap: 30px;
-            background: rgba(15, 15, 15, 0.35);
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.35);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            z-index: 10;
+            z-index: 100;
         }
 
-        nav a {
+        .logo {
             color: white;
             text-decoration: none;
-            font-size: 14px;
-            transition: 0.2s;
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 2px;
         }
 
-        nav a:hover {
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
             color: #aaa;
         }
 
-        /* Main Content */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 27px;
+            cursor: pointer;
+        }
 
-        .container {
-            min-height: 100vh;
+        /* Main Homepage */
+        .hero {
+            height: 100vh;
+            width: 100%;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
             text-align: center;
             padding: 20px;
         }
 
-        #enterScreen {
-            display: block;
-        }
-
-        #homeScreen {
-            display: none;
-        }
-
-        h1 {
-            font-size: clamp(45px, 10vw, 100px);
-            letter-spacing: 5px;
+        .hero h1 {
+            font-size: clamp(45px, 9vw, 100px);
+            letter-spacing: 8px;
             font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #ccc;
+            font-size: 13px;
+            letter-spacing: 5px;
+            margin-bottom: 40px;
         }
 
         /* Enter Button */
-
-        #enterButton {
-            padding: 16px 35px;
-            background: transparent;
+        .enter-button {
             color: white;
-            border: 1px solid white;
-            font-size: 14px;
-            letter-spacing: 3px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.7);
+            padding: 16px 35px;
+            font-size: 12px;
+            letter-spacing: 4px;
             cursor: pointer;
             transition: 0.3s;
         }
 
-        #enterButton:hover {
+        .enter-button:hover {
             background: white;
             color: black;
         }
 
-        /* Mobile Navigation */
-
-        .menu-toggle {
-            display: none;
-            background: transparent;
-            border: none;
+        /* Audio Control */
+        .audio-control {
+            position: fixed;
+            bottom: 30px;
+            right: 35px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.3);
             color: white;
-            font-size: 25px;
+            padding: 12px 18px;
+            font-size: 11px;
+            letter-spacing: 2px;
             cursor: pointer;
+            z-index: 50;
+            transition: 0.3s;
         }
 
-        @media (max-width: 700px) {
-            nav {
-                padding: 20px;
-                justify-content: flex-end;
-            }
+        .audio-control:hover {
+            background: white;
+            color: black;
+        }
+
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 30px;
+            left: 35px;
+            color: rgba(255,255,255,0.6);
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 850px) {
 
             .menu-toggle {
                 display: block;
@@ -148,19 +186,38 @@
             .nav-links {
                 display: none;
                 position: absolute;
-                top: 65px;
-                right: 20px;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                padding: 30px;
                 flex-direction: column;
-                gap: 20px;
-                padding: 25px;
-                min-width: 150px;
-                background: rgba(10, 10, 10, 0.95);
+                gap: 25px;
+                background: rgba(0,0,0,0.95);
                 backdrop-filter: blur(15px);
-                border: 1px solid #333;
             }
 
             .nav-links.active {
                 display: flex;
+            }
+
+            .hero h1 {
+                letter-spacing: 4px;
+            }
+
+            .hero p {
+                font-size: 10px;
+                letter-spacing: 3px;
+            }
+
+            footer {
+                left: 15px;
+                bottom: 20px;
+                font-size: 9px;
+            }
+
+            .audio-control {
+                right: 15px;
+                bottom: 15px;
             }
         }
     </style>
@@ -169,94 +226,127 @@
 <body>
 
     <!-- YouTube Background -->
-
-    <div class="background">
+    <div class="video-background">
         <iframe
-            id="youtubeVideo"
-            src="https://www.youtube.com/embed/XB3oYFUFcDY?autoplay=1&mute=1&loop=1&playlist=XB3oYFUFcDY&controls=0&playsinline=1&rel=0&cc_load_policy=0&enablejsapi=1"
-            title="Background video"
+            id="backgroundVideo"
+            src="https://www.youtube.com/embed/XB3oYFUFcDY?autoplay=1&mute=1&controls=0&loop=1&playlist=XB3oYFUFcDY&playsinline=1&enablejsapi=1&cc_load_policy=0"
+            title="Background Video"
             frameborder="0"
-            allow="autoplay; encrypted-media"
-            referrerpolicy="strict-origin-when-cross-origin">
+            allow="autoplay; encrypted-media">
         </iframe>
     </div>
 
     <div class="overlay"></div>
 
-    <!-- Navigation -->
-
+    <!-- Navigation Bar -->
     <nav>
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+
+        <a href="index.html" class="logo">IAMYOSHI</a>
+
+        <button class="menu-toggle"
+                onclick="toggleMenu()"
+                aria-label="Toggle navigation">
             ☰
         </button>
 
         <div class="nav-links" id="navLinks">
+
             <a href="index.html">Home</a>
+
             <a href="blogs.html">Blogs</a>
-            <a href="contact.html">Contact</a>
-            <a href="updates.html">Updates</a>
+
+            <a href="projects.html">Projects</a>
+
             <a href="socials.html">Socials</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="updates.html">Updates</a>
+
         </div>
+
     </nav>
 
-    <!-- Main Content -->
+    <!-- Homepage Content -->
+    <main class="hero">
 
-    <main class="container">
+        <h1>IAMYOSHI</h1>
 
-        <div id="enterScreen">
-            <button id="enterButton">TAP TO ENTER</button>
-        </div>
+        <p>WELCOME TO MY OFFICIAL WEBSITE</p>
 
-        <div id="homeScreen">
-            <h1>iamYoshi</h1>
-        </div>
+        <button class="enter-button" onclick="enterWebsite()">
+            TAP TO ENTER
+        </button>
 
     </main>
 
+    <!-- Audio Button -->
+    <button class="audio-control"
+            id="audioButton"
+            onclick="toggleAudio()">
+        SOUND OFF
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 IAMYOSHI. ALL RIGHTS RESERVED.
+    </footer>
+
     <script>
-        const video = document.getElementById("youtubeVideo");
-        const enterButton = document.getElementById("enterButton");
-        const enterScreen = document.getElementById("enterScreen");
-        const homeScreen = document.getElementById("homeScreen");
-        const menuToggle = document.getElementById("menuToggle");
-        const navLinks = document.getElementById("navLinks");
 
-        // Send commands to YouTube
+        // Mobile Menu
+        function toggleMenu() {
+            document.getElementById("navLinks")
+                .classList.toggle("active");
+        }
 
-        function sendVideoCommand(command) {
+        // YouTube Video Controls
+        const video = document.getElementById("backgroundVideo");
+
+        let soundEnabled = false;
+
+        function enterWebsite() {
             video.contentWindow.postMessage(
                 JSON.stringify({
                     event: "command",
-                    func: command,
+                    func: "unMute",
                     args: []
                 }),
-                "https://www.youtube.com"
+                "*"
             );
+
+            video.contentWindow.postMessage(
+                JSON.stringify({
+                    event: "command",
+                    func: "playVideo",
+                    args: []
+                }),
+                "*"
+            );
+
+            soundEnabled = true;
+
+            document.getElementById("audioButton").innerText =
+                "SOUND ON";
         }
 
-        // TAP TO ENTER
+        function toggleAudio() {
 
-        enterButton.addEventListener("click", function () {
-            enterScreen.style.display = "none";
-            homeScreen.style.display = "block";
+            soundEnabled = !soundEnabled;
 
-            sendVideoCommand("unMute");
-            sendVideoCommand("playVideo");
-        });
+            video.contentWindow.postMessage(
+                JSON.stringify({
+                    event: "command",
+                    func: soundEnabled ? "unMute" : "mute",
+                    args: []
+                }),
+                "*"
+            );
 
-        // Mobile menu
+            document.getElementById("audioButton").innerText =
+                soundEnabled ? "SOUND ON" : "SOUND OFF";
+        }
 
-        menuToggle.addEventListener("click", function () {
-            navLinks.classList.toggle("active");
-        });
-
-        // Close mobile menu when a link is clicked
-
-        navLinks.querySelectorAll("a").forEach(function (link) {
-            link.addEventListener("click", function () {
-                navLinks.classList.remove("active");
-            });
-        });
     </script>
 
 </body>
